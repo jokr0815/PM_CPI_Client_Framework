@@ -1,0 +1,24 @@
+PM_CPI_Client_Framework.code-workspace
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Postman environment exports may contain credentials
+*.postman_environment.json
+
+# Local controller state accidentally exported from Postman
+execution_history*
+pending_messages*
+execution_lock_timestamp*
