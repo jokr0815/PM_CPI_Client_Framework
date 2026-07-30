@@ -1,6 +1,21 @@
 # CPI Integration Controller
 
-Postman pre-request framework / controller for delivering documents asynchronously to SAP Cloud Integration Suite (CPI), considering different integrations aspects for pushing interfaces / clients.
+Postman pre-request framework / controller for delivering documents asynchronously to SAP Cloud Integration Suite (CPI), considering different integration aspects for pushing interfaces / clients:
+
+- OAuth token handling
+- Full request snapshot queue
+- Idempotency via execution_history
+- Retry processing
+- Error logging
+- Mutex protection against rapid duplicate execution
+- Postman variable substitution in URL and body
+- Generated message GUID, SAP GUID, and timestamp variables
+- Canonical payload MD5 hashing with configurable dynamic-field masking
+- Duplicate suppression for successful and pending payloads
+- Manual cancellation of retry messages
+- Forced delivery mode that bypasses quality-of-service checks
+- OAuth token caching, expiry handling, and diagnostics
+- Retry counters and queue-size tracking
 
 The controller is intended for a client-to-CPI integration where CPI accepts a document, places it on a JMS queue, and returns an HTTP status code, usually 202. It adds client-side delivery protection and diagnostics around the CPI endpoint.
 
